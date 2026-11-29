@@ -14,7 +14,12 @@ void SwapPtr(int* x_ptr, int* y_ptr)
     *(y_ptr) = tmp;
 }
 
-void ArrFunc(int arr[])
+void ArrFunc(int arr[], int sz)
+{
+    std::cout << sizeof(arr) << '\n';
+}
+
+void ArrFunc(int* arr, int sz)
 {
     std::cout << sizeof(arr) << '\n';
 }

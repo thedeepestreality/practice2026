@@ -36,13 +36,70 @@ void printArray(int* arr, int sz){
     std::cout << '\n';
 }
 
+// int* reverseArrayReturn(int* arr, int sz){
+//     int tmp[10];
+//     for (int idx = 0; idx < sz; ++idx)
+//         tmp[sz - idx - 1] = arr[idx];
+//     return tmp;
+// }
+
+// int* strangerThings(){
+//     int x = 666;
+//     return &x;
+// }
+
+int* normalThings(){
+    int* x_ptr = new int;
+    *x_ptr = 777;
+    return x_ptr;
+}
+
+void reverseArrayReturn(int* arr, int* tmp, int sz){
+    for (int idx = 0; idx < sz; ++idx)
+        tmp[sz - idx - 1] = arr[idx];
+}
+
+int* reverseArrayReturn(int* arr, int sz){
+    int* tmp = new int[sz];
+    for (int idx = 0; idx < sz; ++idx)
+        tmp[sz - idx - 1] = arr[idx];
+    return tmp;
+}
+
+int* memoryLeak(){
+    int* arr1 = new int[3];
+    int* arr2 = new int[4];
+    arr2 = arr1;
+    return arr1;
+}
+
 int main(){
     constexpr int SZ = 10;
     int arr[SZ] = {2,4,6,8,10,12,14,16,18,20};
     int tmp[SZ];
+
+    int arr2[] = {0,1,3};
+    
     printReversedArray(arr, SZ);
 
     reverseArray(arr, SZ);
     printArray(arr, SZ);
+
+    // int* ptr = strangerThings();
+    // std::cout << *ptr << '\n';
+
+    int* ptr = normalThings();
+    std::cout << *ptr << '\n';
+    delete ptr;
+
+    int* rev_arr = reverseArrayReturn(arr, SZ);
+    delete[] rev_arr;
+
+    // // memory leak example
+    // for (int idx = 0; idx < 100; ++idx){
+    //     int* killer = new int[100'000'000];
+    //     std::cout << idx << ' ' << killer[0] << '\n';
+    // }
+
     return 0;
 }
