@@ -45,5 +45,10 @@ int main(){
     char str3[128] = {'1','2','3'};
     std::cout << Strlen(str3) << '\n';
 
+
+    char str_from_cin[100];
+    std::cin.get(str_from_cin, 100);
+    std::cout << str_from_cin;
+
     return 0;
 }
